@@ -7,9 +7,7 @@
 
 import SwiftUI
 import EkaMedicalRecordsCore
-import EkaVoiceToRx
 import EkaMedicalRecordsUI
-import TipKit
 import SwiftData
 
 @MainActor
@@ -26,7 +24,6 @@ public struct ActiveChatViewWrapper: View {
   private let calledFromPatientContext: Bool
   private let authToken: String
   private let authRefreshToken: String
-  private let liveActivityDelegate: LiveActivityDelegate?
   private let userMergedOids: [String]?
   
   private let viewModel: ChatViewModel
@@ -42,7 +39,6 @@ public struct ActiveChatViewWrapper: View {
     authToken: String,
     authRefreshToken: String,
     deepThoughtNavigationDelegate: DeepThoughtsViewDelegate,
-    liveActivityDelegate: LiveActivityDelegate? = nil,
     suggestionsDelegate: GetMoreSuggestions? = nil,
     userMergedOids: [String]? = nil,
     getPatientDetailsDelegate: GetPatientDetails? = nil,
@@ -51,7 +47,6 @@ public struct ActiveChatViewWrapper: View {
     self.viewModel = ChatViewModel(
       delegate: delegate,
       deepThoughtNavigationDelegate: deepThoughtNavigationDelegate,
-      liveActivityDelegate: liveActivityDelegate,
       userBid: userBId,
       userDocId: userDocId,
       patientName: patientSubtitle ?? "",
@@ -67,7 +62,6 @@ public struct ActiveChatViewWrapper: View {
     self.calledFromPatientContext = calledFromPatientContext
     self.authToken = authToken
     self.authRefreshToken = authRefreshToken
-    self.liveActivityDelegate = liveActivityDelegate
     self.userMergedOids = userMergedOids
   }
   
@@ -84,8 +78,7 @@ public struct ActiveChatViewWrapper: View {
             calledFromPatientContext: true,
             authToken: authToken,
             authRefreshToken: authRefreshToken,
-            useNavigationStack: false,
-            liveActivityDelegate: liveActivityDelegate
+            useNavigationStack: false
           )
           .modelContainer(ChatStore.container)
         } else if let sessionId = newSession {

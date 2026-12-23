@@ -8,7 +8,6 @@
 import SwiftUI
 import EkaUI
 import SwiftData
-import EkaVoiceToRx
 
 enum ChatSegment: String, CaseIterable {
     case patients = "Patients"
@@ -43,7 +42,6 @@ struct ChatsScreenView: View {
   var searchForPatient: (() -> Void)?
   var authToken: String
   var authRefreshToken: String
-  var liveActivityDelegate: LiveActivityDelegate?
   var delegate: ConvertVoiceToText?
   var suggestionsDelegate: GetMoreSuggestions?
   var getPatientDetailsDelegate: GetPatientDetails?
@@ -68,7 +66,6 @@ struct ChatsScreenView: View {
        authRefreshToken: String,
        selectedScreen: Binding<SelectedScreen?>,
        deepThoughtNavigationDelegate: DeepThoughtsViewDelegate?,
-       liveActivityDelegate: LiveActivityDelegate? = nil,
        patientName: String? = nil,
        suggestionsDelegate: GetMoreSuggestions? = nil,
        getPatientDetailsDelegate: GetPatientDetails? = nil
@@ -79,7 +76,6 @@ struct ChatsScreenView: View {
     self.viewModel = ChatViewModel(
       delegate: delegate,
       deepThoughtNavigationDelegate: deepThoughtNavigationDelegate,
-      liveActivityDelegate: liveActivityDelegate,
       userBid: userBid,
       userDocId: userDocId,
       patientName: patientName ?? "General Chat",
@@ -93,7 +89,6 @@ struct ChatsScreenView: View {
     self.authToken = authToken
     self.authRefreshToken = authRefreshToken
     _selectedScreen = selectedScreen
-    self.liveActivityDelegate = liveActivityDelegate
     self.patientName = patientName
   }
   
@@ -131,8 +126,7 @@ struct ChatsScreenView: View {
               calledFromPatientContext: false,
               authToken: authToken,
               authRefreshToken: authRefreshToken,
-              useNavigationStack: false,
-              liveActivityDelegate: liveActivityDelegate
+              useNavigationStack: false
             )
             .modelContainer(ChatStore.container)
           }

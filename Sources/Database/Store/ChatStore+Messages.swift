@@ -55,25 +55,6 @@ extension ChatStore {
     save()
   }
 
-  func appendVoiceToRx(sessionId: String, audioSessionId: UUID) {
-    modelContext.insert(
-      ChatMessage(
-        id: UUID().uuidString,
-        sessionId: sessionId,
-        sequence: nextSequence(sessionId: sessionId),
-        role: .voiceToRx,
-        v2RxAudioSessionId: audioSessionId
-      )
-    )
-    session(id: sessionId)?.updatedAt = .now
-    save()
-  }
-
-  func deleteVoiceToRxMessages(audioSessionId: UUID) {
-    try? modelContext.delete(model: ChatMessage.self, where: #Predicate { $0.v2RxAudioSessionId == audioSessionId })
-    save()
-  }
-
   /// Ids of chats with an assistant message containing `text`.
   func sessionIds(withReplyContaining text: String) -> Set<String> {
     let matches = (try? modelContext.fetch(ChatMessage.containing(text))) ?? []

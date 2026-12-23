@@ -10,8 +10,6 @@ import SwiftUI
 import SwiftData
 import EkaMedicalRecordsUI
 import EkaMedicalRecordsCore
-import EkaVoiceToRx
-import TipKit
 
 public class ActiveChatViewController: UIViewController {
   
@@ -27,7 +25,6 @@ public class ActiveChatViewController: UIViewController {
   
   var docAssistView: AnyView?
   var vm: ChatViewModel
-  var liveActivityDelegate: LiveActivityDelegate?
   var suggestionsDelegae: GetMoreSuggestions?
   var getPatientDetailsDelegate: GetPatientDetails?
   var openType: String? = nil
@@ -43,7 +40,6 @@ public class ActiveChatViewController: UIViewController {
     authToken: String,
     authRefreshToken: String,
     deepThoughtNavigationDelegate: DeepThoughtsViewDelegate,
-    liveActivityDelegate: LiveActivityDelegate? = nil,
     suggestionsDelegate: GetMoreSuggestions? = nil,
     userMergedOids: [String]? = nil,
     getPatientDetailsDelegate: GetPatientDetails? = nil,
@@ -53,7 +49,6 @@ public class ActiveChatViewController: UIViewController {
     self.vm = ChatViewModel(
       delegate: delegate,
       deepThoughtNavigationDelegate: deepThoughtNavigationDelegate,
-      liveActivityDelegate: liveActivityDelegate,
       userBid: userBId,
       userDocId: userDocId,
       patientName: patientSubtitle ?? "",
@@ -70,7 +65,6 @@ public class ActiveChatViewController: UIViewController {
     self.calledFromPatientContext = calledFromPatientContext
     self.authToken = authToken
     self.authRefreshToken = authRefreshToken
-    self.liveActivityDelegate = liveActivityDelegate
     self.userMergedOids = userMergedOids
     
     super.init(nibName: nil, bundle: nil)
@@ -100,16 +94,9 @@ public class ActiveChatViewController: UIViewController {
             userBId: userBId,
             calledFromPatientContext: true,
             authToken: authToken,
-            authRefreshToken: authRefreshToken,
-            liveActivityDelegate: liveActivityDelegate
+            authRefreshToken: authRefreshToken
         )
         .navigationBarHidden(true)
-        .task {
-            try? Tips.configure([
-                .displayFrequency(.daily),
-                .datastoreLocation(.applicationDefault)
-            ])
-        }
       docAssistView = AnyView(existingChatsView.modelContainer(ChatStore.container))
     } else {
       let newSession = await vm.createSession(subTitle: patientSubtitle, oid: oid, userDocId: userDocId, userBId: userBId)
@@ -125,12 +112,6 @@ public class ActiveChatViewController: UIViewController {
             authRefreshToken: authRefreshToken
         )
         .navigationBarHidden(true)
-        .task {
-            try? Tips.configure([
-            .displayFrequency(.daily),
-            .datastoreLocation(.applicationDefault)
-            ])
-        }
       docAssistView = await AnyView(activeChatView.modelContainer(ChatStore.container))
       DocAssistEventManager.shared.trackEvent(event: .docAssistLandingPage, properties: nil)
     }
