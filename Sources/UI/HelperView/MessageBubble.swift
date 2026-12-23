@@ -10,7 +10,6 @@
 
 import SwiftUI
 import EkaUI
-import EkaVoiceToRx
 import EkaPDFMaker
 
 enum SuggestionsState {
@@ -25,7 +24,6 @@ struct MessageBubble: View {
   let url: [String]?
   let viewModel: ChatViewModel
   @State var suggestionViewModel = SuggestionsViewModel()
-  @ObservedObject var v2rxViewModel: VoiceToRxViewModel
   var onClickOfFeedback: () -> Void
   var onClickOfCopy: () -> Void
   var messages: [ChatMessage]
@@ -163,7 +161,7 @@ struct MessageBubble: View {
   }
 }
 
-/// Marks where a Voice-to-Rx recording was started in the chat.
+/// Marks where a Voice-to-Rx recording was started in an old chat; new ones are no longer made.
 struct VoiceToRxChip: View {
   var body: some View {
     Label("Voice-to-Rx session", systemImage: "waveform")

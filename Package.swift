@@ -23,8 +23,6 @@ let package = Package(
     .package(url: "git@github.com:eka-care/EkaMedicalRecordsUI.git",  from: "1.5.6"),
     // Mixpanel
     .package(url: "https://github.com/mixpanel/mixpanel-swift", from: "3.2.5"),
-    // VoiceToRx
-    .package(url: "git@github.com:eka-care/EkaVoiceToRx.git", from: "1.3.8"),
     // EkaPDFMaker
     .package(url: "git@github.com:eka-care/EkaPDFMaker.git", from: "1.0.3"),
     // Design system: EkaSpacing and color tokens
@@ -45,8 +43,6 @@ let package = Package(
         .product(name: "EkaMedicalRecordsUI", package: "EkaMedicalRecordsUI"),
         // Mixpanel
         .product(name: "Mixpanel", package: "mixpanel-swift"),
-        // VoiceToRx
-        .product(name: "EkaVoiceToRx", package: "EkaVoiceToRx"),
         // PdfRender
         .product(name: "EkaPDFMaker", package: "EkaPDFMaker"),
         // Design system

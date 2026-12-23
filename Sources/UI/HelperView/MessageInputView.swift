@@ -9,7 +9,6 @@ import SwiftUI
 import EkaUI
 import EkaMedicalRecordsUI
 import EkaMedicalRecordsCore
-import EkaVoiceToRx
 
 struct MessageInputView: View {
   @Binding var inputString: String
@@ -20,11 +19,7 @@ struct MessageInputView: View {
   let viewModel: ChatViewModel
   let session: String
   let messages: [ChatMessage]
-  @ObservedObject var voiceToRxViewModel: VoiceToRxViewModel
   let recordsRepo: RecordsRepo
-  var liveActivityDelegate: LiveActivityDelegate?
-  @State var showVoiceToRxPopUp: Bool = false
-  @Binding var voiceToRxTip: VoiceToRxTip
   /// Owned by the chat screen, so it can scroll to the latest message when the keyboard opens.
   var isTextFieldFocused: FocusState<Bool>.Binding
   
@@ -104,9 +99,7 @@ struct MessageInputView: View {
     .onAppear {
       sendInitialMessageIfNeeded()
       guard let type = viewModel.openType else { return }
-      if type == "EkaScribe" {
-        startVoiceToRx()
-      } else if type == "MedicalRecords" {
+      if type == "MedicalRecords" {
         showMedicalRecords()
       } else if type == "chat" {
         isTextFieldFocused.wrappedValue = true
@@ -185,12 +178,11 @@ struct MessageInputView: View {
         } label: {
           Image(systemName: "mic.fill")
             .font(.system(size: 17))
-            .foregroundStyle(viewModel.v2rxEnabled ? Color.secondary : Color.secondary.opacity(0.4))
+            .foregroundStyle(Color.secondary)
             .frame(width: 40, height: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(!viewModel.v2rxEnabled)
         .accessibilityLabel("Dictate")
         .transition(.opacity)
       }
@@ -271,16 +263,6 @@ struct MessageInputView: View {
       } else {
           InitConfiguration.shared.recordsTitle = "My documents"
       }
-  }
-  
-  private func startVoiceToRx() {
-    AudioPermissionManager.shared.checkAndRequestMicrophonePermission {
-      showVoiceToRxPopUp = true
-      Task {
-        await VoiceToRxTip.voiceToRxVisited.donate()
-      }
-      voiceToRxTip.invalidate(reason: .actionPerformed)
-    }
   }
   
   private func startVoiceToText() {
