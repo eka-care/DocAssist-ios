@@ -7,7 +7,6 @@
 
 import SwiftUI
 import SwiftData
-import TipKit
 
 public enum SelectedScreen {
   case selectedPatient(ChatViewModel, String, String, String, String)
@@ -97,13 +96,6 @@ public struct IpadChatView: View {
       .modelContainer(ChatStore.container)
     }
     .navigationSplitViewStyle(.balanced)
-    .task {
-        try? Tips.resetDatastore()
-        try? Tips.configure([
-            .displayFrequency(.immediate),
-            .datastoreLocation(.applicationDefault)
-        ])
-    }
     
   }
   

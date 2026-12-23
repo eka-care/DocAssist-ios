@@ -10,7 +10,6 @@ import EkaUI
 import SwiftData
 import EkaMedicalRecordsCore
 import EkaMedicalRecordsUI
-import EkaVoiceToRx
 
 /// Every chat about one patient, newest first, with a button to start another.
 public struct ExistingPatientChatsView: View {
@@ -30,7 +29,6 @@ public struct ExistingPatientChatsView: View {
   @State private var showNewChat = false
   private let authToken: String
   private let authRefreshToken: String
-  var liveActivityDelegate: LiveActivityDelegate?
   
   public init(
     patientName: String,
@@ -42,8 +40,7 @@ public struct ExistingPatientChatsView: View {
     calledFromPatientContext: Bool,
     authToken: String,
     authRefreshToken: String,
-    useNavigationStack: Bool = true,
-    liveActivityDelegate: LiveActivityDelegate? = nil
+    useNavigationStack: Bool = true
   ) {
     self.patientName = patientName
     self.viewModel = viewModel
@@ -55,7 +52,6 @@ public struct ExistingPatientChatsView: View {
     self.useNavigationStack = useNavigationStack
     self.authToken = authToken
     self.authRefreshToken = authRefreshToken
-    self.liveActivityDelegate = liveActivityDelegate
     
     _chats = Query(ChatSession.visible(patientOid: oid, doctorOid: userDocId, businessId: userBId))
   }
