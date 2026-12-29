@@ -15,6 +15,9 @@ public final class NetworkConfig: @unchecked Sendable {
   public var agentId: String = ""
   /// Surface the chat is drawn in; sent as `x-channel`.
   public var channel: String = "ios"
+  /// Identifies the host app, sent as `client-id`. The `*.eka.care` firewall rejects requests without it.
+  /// Required: every host app must set its own id.
+  public var clientId: String = ""
   /// Returns the doctor's current Eka access token, sent as `auth_token` in the token exchange body.
   /// Read on every exchange so a refreshed token is always picked up.
   public var authTokenProvider: @Sendable () -> String? = { nil }
