@@ -739,7 +739,7 @@ actor MatrixClient {
     method: String,
     bearer: String?
   ) throws -> URLRequest {
-    guard !config.baseUrl.isEmpty, !config.agentId.isEmpty,
+    guard !config.baseUrl.isEmpty, !config.agentId.isEmpty, !config.clientId.isEmpty,
           var components = URLComponents(string: config.baseUrl.trimmingCharacters(in: CharacterSet(charactersIn: "/")) + path) else {
       throw MatrixError.notConfigured
     }
