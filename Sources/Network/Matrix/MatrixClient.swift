@@ -751,6 +751,7 @@ actor MatrixClient {
     request.httpMethod = method
     request.timeoutInterval = 30
     request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+    request.setValue(config.clientId, forHTTPHeaderField: "client-id")
     request.setValue(config.agentId, forHTTPHeaderField: "X-agent-id")
     request.setValue(config.channel, forHTTPHeaderField: "x-channel")
     request.setValue(TimeZone.current.identifier, forHTTPHeaderField: "X-Timezone")

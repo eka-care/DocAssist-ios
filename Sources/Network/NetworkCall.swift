@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UIKit
 
 /// Host-supplied configuration for the Matrix doc-assist backend.
 public final class NetworkConfig: @unchecked Sendable {
@@ -15,6 +16,9 @@ public final class NetworkConfig: @unchecked Sendable {
   public var agentId: String = ""
   /// Surface the chat is drawn in; sent as `x-channel`.
   public var channel: String = "ios"
+  /// Identifies the host app, sent as `client-id`. The `*.eka.care` firewall rejects requests without it.
+  /// Defaults to the doctor app; any other host must set its own id.
+  public var clientId: String = UIDevice.current.userInterfaceIdiom == .phone ? "doctor-app-ios" : "doctor-ipad-ios"
   /// Returns the doctor's current Eka access token, sent as `auth_token` in the token exchange body.
   /// Read on every exchange so a refreshed token is always picked up.
   public var authTokenProvider: @Sendable () -> String? = { nil }
