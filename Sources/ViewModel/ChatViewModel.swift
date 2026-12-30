@@ -8,7 +8,6 @@
 import SwiftUI
 import AVFAudio
 import AVFoundation
-import EkaVoiceToRx
 import FirebaseFirestore
 
 @Observable
@@ -24,7 +23,6 @@ public final class ChatViewModel: NSObject, URLSessionDataDelegate {
   private(set) var vmssid: String = ""
   private var delegate: ConvertVoiceToText? = nil
   private var deepThoughtNavigationDelegate: DeepThoughtsViewDelegate? = nil
-  var liveActivityDelegate: LiveActivityDelegate? = nil
   var suggestionsDelegate: GetMoreSuggestions? = nil
   var getPatientDetailsDelegate: GetPatientDetails? = nil
   
@@ -38,7 +36,6 @@ public final class ChatViewModel: NSObject, URLSessionDataDelegate {
   var alertTitle = ""
   var alertMessage = ""
   var audioRecorder: AVAudioRecorder?
-  var v2rxEnabled: Bool = true
   var userBid: String
   var userDocId: String
   var patientName: String
@@ -80,7 +77,6 @@ public final class ChatViewModel: NSObject, URLSessionDataDelegate {
   init(
     delegate: ConvertVoiceToText? = nil,
     deepThoughtNavigationDelegate: DeepThoughtsViewDelegate? = nil,
-    liveActivityDelegate: LiveActivityDelegate? = nil,
     userBid: String,
     userDocId: String,
     patientName: String = "",
@@ -91,7 +87,6 @@ public final class ChatViewModel: NSObject, URLSessionDataDelegate {
   ) {
     self.delegate = delegate
     self.deepThoughtNavigationDelegate = deepThoughtNavigationDelegate
-    self.liveActivityDelegate = liveActivityDelegate
     self.userBid = userBid
     self.userDocId = userDocId
     self.patientName = patientName

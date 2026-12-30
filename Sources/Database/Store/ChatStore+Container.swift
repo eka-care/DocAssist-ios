@@ -7,7 +7,6 @@
 
 import Foundation
 import SwiftData
-import EkaVoiceToRx
 
 extension ChatStore {
   static let storeURL = URL.applicationSupportDirectory
@@ -15,7 +14,7 @@ extension ChatStore {
     .appending(path: "Chats.store")
 
   static func makeContainer() -> ModelContainer {
-    let schema = Schema(ChatSchemaV1.models + [VoiceConversationModel.self])
+    let schema = Schema(ChatSchemaV1.models)
     try? FileManager.default.createDirectory(at: storeURL.deletingLastPathComponent(), withIntermediateDirectories: true)
 
     /// The Matrix session links used to live in UserDefaults; they now live on `ChatSession`.
